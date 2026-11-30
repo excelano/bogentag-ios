@@ -2,9 +2,9 @@
 # against the release being cut, so notes left from last time stop the release
 # rather than reaching the listing.
 
-version = "0.6.0"
+version = "0.6.1"
 
 [locales."en-us"]
 whats-new = """
-Bogentag now opens on your calendar laid out on the Sun's arc. The reading in the toolbar opens the dial, with its timer, stopwatch and tour, and the Apple Watch app, widgets and complications come with it.
+An event you edit now shows its changes in the calendar straight away, without pulling to refresh. Sunrise and sunset are corrected by up to a minute and a half near the date line, and the app icon's sky is now a sunset, indigo at the top through red to orange at the horizon.
 """
