@@ -94,6 +94,11 @@ struct DayLane: View {
     let axis: DayAxis
     let pointsPerSpan: CGFloat
     let events: [EKEvent]
+    /// The store's `storeChanges` when `events` was fetched. `EKEvent`'s `==`
+    /// holds between two fetches of one event however it was edited between
+    /// them, so without this SwiftUI takes an edited day's events as unchanged
+    /// and keeps drawing the old fetch. `AllDayStrip` and `MoreChip` take it too.
+    let revision: Int
     let readout: Readout
     let calendars: CalendarStore
 

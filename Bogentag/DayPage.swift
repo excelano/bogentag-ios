@@ -54,8 +54,8 @@ struct DayPage: View {
                     SpanGutter(axis: columns[0].axis, pointsPerSpan: scale,
                                showsCivilTime: isSingle && readout.showsCivilTime)
                     ForEach(columns) { column in
-                        DayLane(axis: column.axis, pointsPerSpan: scale, events: column.events, readout: readout,
-                                calendars: calendars)
+                        DayLane(axis: column.axis, pointsPerSpan: scale, events: column.events,
+                                revision: calendars.storeChanges, readout: readout, calendars: calendars)
                             .overlay(alignment: .leading) {
                                 if !isSingle { Palette.majorTick.opacity(0.25).frame(width: 0.5) }
                             }
@@ -107,7 +107,7 @@ struct DayPage: View {
                             civilEvent(.sunset, sunset)
                         }
                     }
-                    AllDayStrip(events: column.allDay, readout: readout)
+                    AllDayStrip(events: column.allDay, revision: calendars.storeChanges, readout: readout)
                 }
                 .padding(.horizontal, 6)
                 .padding(.vertical, 8)
@@ -138,7 +138,7 @@ struct DayPage: View {
     }
 
     private func allDayStrip(_ events: [EKEvent]) -> some View {
-        AllDayStrip(events: events, readout: readout)
+        AllDayStrip(events: events, revision: calendars.storeChanges, readout: readout)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal)
             .padding(.vertical, 6)
@@ -161,6 +161,7 @@ struct DayPage: View {
 
 private struct AllDayStrip: View {
     let events: [EKEvent]
+    let revision: Int
     let readout: Readout
 
     var body: some View {
@@ -169,7 +170,7 @@ private struct AllDayStrip: View {
                 FlowLayout(spacing: 6, rowLimit: 2) {
                     ForEach(events.prefix(shown), id: \.self) { AllDayChip(event: $0, readout: readout) }
                     if shown < events.count {
-                        MoreChip(events: events, hidden: events.count - shown, readout: readout)
+                        MoreChip(events: events, revision: revision, hidden: events.count - shown, readout: readout)
                     }
                 }
             }
@@ -179,6 +180,7 @@ private struct AllDayStrip: View {
 
 private struct MoreChip: View {
     let events: [EKEvent]
+    let revision: Int
     let hidden: Int
     let readout: Readout
 
