@@ -41,7 +41,7 @@ struct DayAxis {
     func position(of instant: Date) -> Double {
         guard instant > start else { return 0 }
         guard instant < end else { return Self.length }
-        if let place = Reading(at: instant, latitude: place.latitude, longitude: place.longitude).placeInDay {
+        if let place = place.reading(at: instant).placeInDay {
             return place
         }
         return Self.length * instant.timeIntervalSince(start) / end.timeIntervalSince(start)

@@ -25,7 +25,7 @@ struct ArcProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (ArcEntry) -> Void) {
         let now = Date.now
         if let place = AppGroup.loadPlace() {
-            completion(ArcEntry(date: now, reading: Reading(at: now, latitude: place.latitude, longitude: place.longitude)))
+            completion(ArcEntry(date: now, reading: place.reading(at: now)))
         } else {
             completion(ArcEntry(date: now, reading: context.isPreview ? Self.sample : nil))
         }
@@ -39,7 +39,7 @@ struct ArcProvider: TimelineProvider {
         var entries: [ArcEntry] = []
         var t = Date.now
         for _ in 0..<48 {
-            let reading = Reading(at: t, latitude: place.latitude, longitude: place.longitude)
+            let reading = place.reading(at: t)
             entries.append(ArcEntry(date: t, reading: reading))
             t = Self.nextChange(after: reading)
         }

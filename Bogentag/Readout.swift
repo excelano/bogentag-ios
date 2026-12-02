@@ -13,7 +13,7 @@ struct Readout {
     let showsCivilTime: Bool
 
     func reading(at instant: Date) -> Reading {
-        Reading(at: instant, latitude: place.latitude, longitude: place.longitude)
+        place.reading(at: instant)
     }
 
     func position(at instant: Date) -> DisplayedPosition {

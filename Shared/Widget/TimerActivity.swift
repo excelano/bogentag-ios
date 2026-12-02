@@ -33,7 +33,7 @@ struct TimerActivityHeadline: View {
 
     var body: some View {
         if let run = state.run {
-            let end = Reading(at: run.upperBound, latitude: attributes.place.latitude, longitude: attributes.place.longitude)
+            let end = attributes.place.reading(at: run.upperBound)
             PositionView(shown: DisplayedPosition(end, scale: attributes.unit.scale, precision: precision),
                          size: size, glyphRadius: size * 0.35, lineWidth: size * 0.08, spacing: size * 0.2)
         } else {

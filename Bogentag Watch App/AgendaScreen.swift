@@ -62,7 +62,7 @@ private struct AgendaView: View {
     @State private var opened: Set<String> = []
 
     var body: some View {
-        let reading = Reading(at: now, latitude: place.latitude, longitude: place.longitude)
+        let reading = place.reading(at: now)
         let solar = reading.day
         let events = calendars.events(from: solar.midnightStart, to: solar.midnightEnd)
             .filter { !$0.isAllDay && selection.shows($0.calendar) && ($0.endDate > now || $0.startDate >= now) }
@@ -88,7 +88,7 @@ private struct AgendaView: View {
     }
 
     private func row(_ event: EKEvent) -> some View {
-        let start = Reading(at: event.startDate, latitude: place.latitude, longitude: place.longitude)
+        let start = place.reading(at: event.startDate)
         let shown = DisplayedPosition(start, scale: Scale(rawValue: variant) ?? .spans, precision: .low)
         let isOn = event.startDate <= now && now < event.endDate
         let isOpen = opened.contains(event.agendaID)

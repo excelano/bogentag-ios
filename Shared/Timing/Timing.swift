@@ -41,7 +41,7 @@ struct SpanTimer: Codable, Equatable, Sendable {
     static func end(after amount: Double, _ unit: TimerUnit, from now: Date, at place: Place) -> Date? {
         switch unit {
         case .spans:
-            Reading(at: now, latitude: place.latitude, longitude: place.longitude).after(spans: amount)
+            place.reading(at: now).after(spans: amount)
         case .kiloseconds:
             now.addingTimeInterval(amount)
         }

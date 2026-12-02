@@ -17,7 +17,7 @@ struct TourView: View {
     var body: some View {
         let place = location.place ?? Demo.place
         let now = Demo.now(.now)
-        let reading = Reading(at: now, latitude: place.latitude, longitude: place.longitude)
+        let reading = place.reading(at: now)
         let pages = pages(reading)
         let last = pages.count - 1
         VStack(spacing: 0) {

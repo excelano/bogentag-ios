@@ -28,7 +28,7 @@ struct DialSheet: View {
     private var content: some View {
         #if DEBUG
         if Demo.page == "gallery" {
-            GalleryView(reading: Reading(at: Demo.now(.now), latitude: Demo.place.latitude, longitude: Demo.place.longitude))
+            GalleryView(reading: Demo.place.reading(at: Demo.now(.now)))
         } else {
             phone
         }
@@ -120,7 +120,7 @@ struct ShadowBearing: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             let shadow = location.place.flatMap { place in
-                Shadow(of: Reading(at: Demo.now(context.date), latitude: place.latitude, longitude: place.longitude))
+                Shadow(of: place.reading(at: Demo.now(context.date)))
             }
             let degrees = shadow.map { (Int($0.bearing.rounded()) + 360) % 360 } ?? 0
             Text("SHADOW \(String(format: "%03d", degrees))° TRUE")

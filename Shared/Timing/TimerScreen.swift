@@ -50,7 +50,7 @@ struct TimerScreen: View {
         if let end = timer.end, !done {
             HStack(spacing: 6) {
                 TimingCaption("ENDS AT")
-                PositionView(shown: DisplayedPosition(Reading(at: end, latitude: timer.place.latitude, longitude: timer.place.longitude),
+                PositionView(shown: DisplayedPosition(timer.place.reading(at: end),
                                                       scale: timer.unit.scale, precision: precision),
                              size: TimingSize.small, glyphRadius: TimingSize.small * 0.35,
                              lineWidth: TimingSize.small * 0.08, spacing: 4, color: Palette.secondary)
@@ -81,7 +81,7 @@ struct TimerScreen: View {
 
     @ViewBuilder
     private func setter(now: Date, place: Place) -> some View {
-        let polar = Reading(at: now, latitude: place.latitude, longitude: place.longitude).polar != nil
+        let polar = place.reading(at: now).polar != nil
         let unit = polar ? .kiloseconds : TimerUnit(Scale(rawValue: variant) ?? .spans)
         let amount = self.amount(unit)
         let end = SpanTimer.end(after: amount.wrappedValue, unit, from: now, at: place)

@@ -2,11 +2,16 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+import Bogenzeit
 import Foundation
 
 struct Place: Codable, Equatable, Sendable {
     var latitude: Double
     var longitude: Double
+
+    func reading(at instant: Date) -> Reading {
+        Reading(at: instant, latitude: latitude, longitude: longitude)
+    }
 }
 
 /// What each app leaves for its own widgets: the coordinates in use.

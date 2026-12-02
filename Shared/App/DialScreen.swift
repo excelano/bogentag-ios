@@ -30,7 +30,7 @@ struct DialScreen: View {
         TimelineView(.everySecond) { context in
             let now = Demo.now(context.date)
             if let place = location.place {
-                let reading = Reading(at: now, latitude: place.latitude, longitude: place.longitude)
+                let reading = place.reading(at: now)
                 let model = DialModel(reading: reading, variant: variant)
                 ZStack {
                     DialView(model: model, showsReadout: !showsCivil, showsArcLengths: !isWatch,

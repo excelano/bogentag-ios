@@ -18,7 +18,7 @@ struct ConvertTimeIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         guard let place = AppGroup.loadPlace() else { throw ConvertTimeError.noPlace }
-        let reading = Reading(at: try Self.today(at: time), latitude: place.latitude, longitude: place.longitude)
+        let reading = place.reading(at: try Self.today(at: time))
         let precision = (UserDefaults.standard.object(forKey: Settings.precisionKey) as? Int).flatMap(Precision.init) ?? .standard
         let shown = DisplayedPosition(reading, scale: Settings.dialVariant, precision: precision)
         return .result(value: shown.text, dialog: IntentDialog(stringLiteral: Self.spoken(shown, reading)))

@@ -15,7 +15,7 @@ struct DayScreen: View {
         TimelineView(.everyMinute) { context in
             let now = Demo.now(context.date)
             if let place = location.place {
-                let reading = Reading(at: now, latitude: place.latitude, longitude: place.longitude)
+                let reading = place.reading(at: now)
                 DayView(reading: reading)
             } else {
                 WaitingView()
