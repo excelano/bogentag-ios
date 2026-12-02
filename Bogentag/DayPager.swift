@@ -85,7 +85,7 @@ struct DayPager: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    TimelineView(.periodic(from: .now, by: 1)) { timeline in
+                    TimelineView(.everySecond) { timeline in
                         let position = readout.position(at: CalendarDemo.now(timeline.date))
                         Button { showsDial = true } label: {
                             PositionLabel(position, style: .subheadline, weight: .semibold, color: Palette.sun)

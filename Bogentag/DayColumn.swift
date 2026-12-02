@@ -178,7 +178,7 @@ struct DayLane: View {
     }
 
     private var nowLine: some View {
-        TimelineView(.periodic(from: .now, by: 15)) { timeline in
+        TimelineView(.everySecond) { timeline in
             let now = CalendarDemo.now(timeline.date)
             if axis.contains(now) {
                 let lineY = y(axis.position(of: now))

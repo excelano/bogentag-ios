@@ -15,7 +15,7 @@ struct StopwatchScreen: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
+        TimelineView(.everySecond) { context in
             let now = Demo.now(context.date)
             if let place = location.place {
                 ScrollView {
