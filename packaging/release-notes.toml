@@ -2,9 +2,9 @@
 # against the release being cut, so notes left from last time stop the release
 # rather than reaching the listing.
 
-version = "0.6.1"
+version = "0.6.2"
 
 [locales."en-us"]
 whats-new = """
-An event you edit now shows its changes in the calendar straight away, without pulling to refresh. Sunrise and sunset are corrected by up to a minute and a half near the date line, and the app icon's sky is now a sunset, indigo at the top through red to orange at the horizon.
+The reading on the calendar's dial button and the now line in the day view change at the same moment, instead of drifting up to fifteen seconds apart.
 """
