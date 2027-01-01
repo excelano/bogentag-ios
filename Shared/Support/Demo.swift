@@ -44,7 +44,7 @@ enum Demo {
     #endif
 
     static let place = Place(latitude: 29.76, longitude: -95.37)
-    private static let workedExample = Date(rfc3339: "2026-11-01T17:08:00Z")!
+    static let workedExample = Date(rfc3339: "2026-11-01T17:08:00Z")!
 
     static func now(_ date: Date) -> Date {
         active ? instant : date

@@ -18,7 +18,7 @@ struct Elapsed: Codable, Equatable, Sendable {
     }
 
     init(from start: Date, to end: Date, at place: Place) {
-        let duration = SolarDuration(from: start, to: end, latitude: place.latitude, longitude: place.longitude)
+        let duration = place.duration(from: start, to: end)
         self.init(seconds: duration.seconds, spans: duration.spans)
     }
 

@@ -16,7 +16,7 @@ struct ArcEntry: TimelineEntry {
 /// change of the displayed span or kilosecond, so a complication steps on the
 /// boundary like the dial does.
 struct ArcProvider: TimelineProvider {
-    private static let sample = Reading(at: Date(rfc3339: "2026-11-01T17:08:00Z")!, latitude: 29.76, longitude: -95.37)
+    private static let sample = Demo.place.reading(at: Demo.workedExample)
 
     func placeholder(in context: Context) -> ArcEntry {
         ArcEntry(date: .now, reading: Self.sample)

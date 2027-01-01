@@ -182,7 +182,7 @@ enum ArcLengths {
     /// Tonight: sunset to the next sunrise.
     static func nachtbogen(of reading: Reading) -> Double? {
         let day = reading.day
-        let next = SolarDay(day.day.adding(days: 1), latitude: reading.latitude, longitude: reading.longitude)
+        let next = reading.place.solarDay(day.day.adding(days: 1))
         guard let evening = day.halfNightEvening, let morning = next.halfNightMorning else { return nil }
         return evening + morning
     }

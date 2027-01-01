@@ -12,6 +12,18 @@ struct Place: Codable, Equatable, Sendable {
     func reading(at instant: Date) -> Reading {
         Reading(at: instant, latitude: latitude, longitude: longitude)
     }
+
+    func solarDay(_ day: CalendarDay) -> SolarDay {
+        SolarDay(day, latitude: latitude, longitude: longitude)
+    }
+
+    func duration(from start: Date, to end: Date) -> SolarDuration {
+        SolarDuration(from: start, to: end, latitude: latitude, longitude: longitude)
+    }
+}
+
+extension Reading {
+    var place: Place { Place(latitude: latitude, longitude: longitude) }
 }
 
 /// What each app leaves for its own widgets: the coordinates in use.

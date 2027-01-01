@@ -26,7 +26,7 @@ struct DayAxis {
     let place: Place
 
     init(_ day: CalendarDay, at place: Place) {
-        solar = SolarDay(day, latitude: place.latitude, longitude: place.longitude)
+        solar = place.solarDay(day)
         self.place = place
     }
 

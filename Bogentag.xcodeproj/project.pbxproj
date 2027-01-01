@@ -106,6 +106,7 @@
 				Dial/DialModel.swift,
 				Dial/Palette.swift,
 				Support/AppGroup.swift,
+				Support/Demo.swift,
 				Support/Settings.swift,
 				Widget/ArcProvider.swift,
 				Widget/Complications.swift,

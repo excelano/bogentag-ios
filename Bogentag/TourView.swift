@@ -38,8 +38,8 @@ struct TourView: View {
 
     private func pages(_ reading: Reading) -> [TourPage] {
         let day = reading.day
-        let june = SolarDay(CalendarDay(year: day.day.year, month: 6, day: 21)!, latitude: reading.latitude, longitude: reading.longitude)
-        let december = SolarDay(CalendarDay(year: day.day.year, month: 12, day: 21)!, latitude: reading.latitude, longitude: reading.longitude)
+        let june = reading.place.solarDay(CalendarDay(year: day.day.year, month: 6, day: 21)!)
+        let december = reading.place.solarDay(CalendarDay(year: day.day.year, month: 12, day: 21)!)
         let spanToday = day.daySpan.map { "\(Int($0.rounded(.down))) s" } ?? "undefined, the Sun never crosses the horizon"
         let spanJune = june.daySpan.map { "\(Int($0.rounded(.down))) s" } ?? "none"
         let spanDecember = december.daySpan.map { "\(Int($0.rounded(.down))) s" } ?? "none"

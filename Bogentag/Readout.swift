@@ -21,7 +21,7 @@ struct Readout {
     }
 
     func duration(from start: Date, to end: Date) -> String {
-        SolarDuration(from: start, to: end, latitude: place.latitude, longitude: place.longitude).text(scale)
+        place.duration(from: start, to: end).text(scale)
     }
 
     func stepped(_ instant: Date, by steps: Int) -> Date {
